@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './App.css';
 import Button from './Button.tsx';
 import closedInvite from './assets/closed_envelope.png';
