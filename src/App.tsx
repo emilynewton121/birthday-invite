@@ -11,21 +11,42 @@ function App() {
   const [step, setStep] = useState(0);
 
   function handleClick() {
-    if (step < 2) {
+    if (step < 3) {
       setStep((prev) => prev + 1);
     }
   }
 
-  const imageSrc = step === 0 ? closedInvite : step === 1 ? openInvite : cardFront;
+  const imageSrc = step === 0 ? closedInvite : step === 1 ? openInvite : step === 2 ? cardFront : cardDetails;
   const imageAlt = step === 0 ? 'Closed envelope' : step === 1 ? 'Open envelope' : 'Invitation card';
+
+  function switchButton() {
+    const buttonText = step === 0 ? 'open it?' : step === 1 ? 'open the card!' : step === 2 ? 'view details!' : 'Screenshot this page :)'; 
+    return buttonText; 
+  }
 
   return (
     <div className="invite">
-      <img
-        src={imageSrc}
-        className="closedEnvelope"
-        alt={imageAlt}
-      />
+      <div className="card-container"> 
+        <img
+          src={imageSrc}
+          className={step === 2 ? 'card' : 'envelope'}
+          alt={imageAlt}
+        />
+        <div className={`overlay-text ${step === 2 ? 'overlay-step-2' : 'overlay-step-3'}`}>
+          {step === 2 ? (
+            'Phoenix and Emily\'s birthday party!'
+          ) : step === 3 ? (
+            <>
+              <div><strong>Date:</strong> Saturday, July 4th, 7 PM</div>
+              <div><strong>Location:</strong> 3228 W Agate Court</div>
+              <div><strong>Theme:</strong> Dress as something we like!</div>
+              <div>♡</div>
+            </>
+          ) : (
+            ''
+          )}
+        </div>
+      </div>
       <Button 
         border="20px solid #e6a1d2"
         color="#f7daef"
@@ -33,130 +54,11 @@ function App() {
         onClick={handleClick}
         radius="0"
         width="200px"
-        
       >
-        open it? 
+        {switchButton()}
       </Button>
     </div>
   );
 }
 
 export default App;
-
-// function App() {
-//   const [count, setCount] = useState(0)
-
-//   return (
-//     <>
-//       <section id="center">
-//         <div className="hero">
-//           <img src={heroImg} className="base" width="170" height="179" alt="" />
-//           <img src={reactLogo} className="framework" alt="React logo" />
-//           <img src={viteLogo} className="vite" alt="Vite logo" />
-//         </div>
-//         <div>
-//           <h1>Get started</h1>
-//           <p>
-//             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-//           </p>
-//         </div>
-//         <button
-//           type="button"
-//           className="counter"
-//           onClick={() => setCount((count) => count + 1)}
-//         >
-//           Count is {count}
-//         </button>
-//       </section>
-
-//       <div className="ticks"></div>
-
-//       <section id="next-steps">
-//         <div id="docs">
-//           <svg className="icon" role="presentation" aria-hidden="true">
-//             <use href="/icons.svg#documentation-icon"></use>
-//           </svg>
-//           <h2>Documentation</h2>
-//           <p>Your questions, answered</p>
-//           <ul>
-//             <li>
-//               <a href="https://vite.dev/" target="_blank">
-//                 <img className="logo" src={viteLogo} alt="" />
-//                 Explore Vite
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://react.dev/" target="_blank">
-//                 <img className="button-icon" src={reactLogo} alt="" />
-//                 Learn more
-//               </a>
-//             </li>
-//           </ul>
-//         </div>
-//         <div id="social">
-//           <svg className="icon" role="presentation" aria-hidden="true">
-//             <use href="/icons.svg#social-icon"></use>
-//           </svg>
-//           <h2>Connect with us</h2>
-//           <p>Join the Vite community</p>
-//           <ul>
-//             <li>
-//               <a href="https://github.com/vitejs/vite" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#github-icon"></use>
-//                 </svg>
-//                 GitHub
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://chat.vite.dev/" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#discord-icon"></use>
-//                 </svg>
-//                 Discord
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://x.com/vite_js" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#x-icon"></use>
-//                 </svg>
-//                 X.com
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://bsky.app/profile/vite.dev" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#bluesky-icon"></use>
-//                 </svg>
-//                 Bluesky
-//               </a>
-//             </li>
-//           </ul>
-//         </div>
-//       </section>
-
-//       <div className="ticks"></div>
-//       <section id="spacer"></section>
-//     </>
-//   )
-// }
-
-// export default App
-

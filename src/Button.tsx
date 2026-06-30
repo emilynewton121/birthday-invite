@@ -35,6 +35,7 @@ const Button: React.FC<ButtonProps> = ({
                 cursor: disabled ? 'not-allowed' : 'pointer',
                 opacity: disabled ? 0.7 : 1,
                 transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                fontFamily: "'Georgia', serif",
             }}
             onMouseEnter={(e) => {
                 if (!disabled) {
