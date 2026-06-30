@@ -54,6 +54,7 @@ function App() {
         onClick={handleClick}
         radius="0"
         width="200px"
+        disabled={step === 3}
       >
         {switchButton()}
       </Button>

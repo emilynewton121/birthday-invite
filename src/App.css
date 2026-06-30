@@ -50,7 +50,7 @@
   transform: translate(-50%, -50%);
   color: #8a4d6f;
   font-family: 'Georgia', serif;
-  font-size: 2.2rem;
+  font-size: 1.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.3;
@@ -71,7 +71,7 @@
 }
 
 .overlay-text.overlay-step-3 {
-  top: 40%;
+  top: 50%;
   width: min(85vw, 400px);
   max-width: 400px;
   padding: 0 12px;
